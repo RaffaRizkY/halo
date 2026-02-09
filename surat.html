@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Rahasia 📩</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #fff0f5; color: #4a4a4a; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        
+        .container { max-width: 500px; width: 100%; animation: fadeIn 1s ease; }
+        
+        /* CSS AMPLOP */
+        .envelope { background: white; padding: 30px; border-radius: 15px; border: 2px dashed #d63384; cursor: pointer; position: relative; overflow: hidden; text-align: center; transition: transform 0.2s; }
+        .envelope:active { transform: scale(0.98); }
+        .letter { display: none; text-align: left; margin-top: 20px; }
+        .handwriting { font-family: 'Sacramento', cursive; font-size: 1.6rem; color: #d63384; }
+        
+        /* CSS LDR (YANG DIPERBAIKI) */
+        .distance-box { 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); 
+            color: white; 
+            padding: 25px; 
+            border-radius: 15px; 
+            margin-top: 30px; 
+            text-align: center; 
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3); 
+        }
+
+        .map-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 0 10px;
+        }
+
+        .city { text-align: center; font-size: 0.9rem; font-weight: bold; }
+        .city-icon { font-size: 1.5rem; display: block; margin-bottom: 5px; }
+
+        /* Garis Lintasan Pesawat */
+        .flight-path {
+            flex-grow: 1;
+            height: 2px;
+            background: repeating-linear-gradient(to right, white 0, white 6px, transparent 6px, transparent 12px);
+            margin: 0 15px;
+            position: relative;
+        }
+
+        /* Pesawatnya */
+        .plane-icon {
+            position: absolute;
+            top: -14px; /* Biar pas di tengah garis */
+            font-size: 1.2rem;
+            animation: fly 3s linear infinite alternate;
+        }
+
+        @keyframes fly { 
+            0% { left: 0%; transform: rotate(0deg); } 
+            100% { left: 90%; transform: rotate(0deg); } 
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .btn-next { display: block; width: 100%; text-align: center; background: #d63384; color: white; padding: 15px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-top: 30px; box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3); transition: transform 0.2s; }
+        .btn-next:hover { transform: scale(1.02); }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center; color: #d63384; margin-bottom: 20px;">Ada Surat Masuk 📩</h2>
+        
+        <div class="envelope" onclick="openLetter()">
+            <div id="cover">
+                <div style="font-size: 4rem; margin-bottom: 10px;">💌</div>
+                <p style="font-weight: bold; color: #d63384;">Ketuk buat buka suratnya...</p>
+                <p style="font-size: 0.8rem; color: #888;">(Jangan dibaca sambil cemberut)</p>
+            </div>
+            <div class="letter" id="isiSurat">
+                <p class="handwriting">Dear Natasya,</p>
+                <p style="font-size: 0.95rem; line-height: 1.6; margin: 15px 0; color: #555;">
+                    Hai sayang... mungkin raga aku lagi tepar di kasur karena demam, tapi pikiran aku nggak berhenti mikirin kamu. ✨
+                    <br><br>
+                    Maaf ya kalau chat aku tadi bikin kesel atau aku kurang peka. Aku cuma mau bilang, kamu itu alesan aku semangat sembuh. 
+                    <br><br>
+                    Jangan badmood lama-lama ya? Nanti cantiknya ilang loh.
+                </p>
+                <p class="handwriting" style="text-align: right; margin-top: 20px;">- Your R 🤒</p>
+            </div>
+        </div>
+
+        <div class="distance-box">
+            <h3 style="margin-bottom: 5px;">Jarak Hanyalah Angka</h3>
+            <p style="font-size: 0.8rem; opacity: 0.9;">Hati aku tetep connect ke kamu kok</p>
+            
+            <div class="map-container">
+                <div class="city">
+                    <span class="city-icon">🏠</span>
+                    Sby
+                </div>
+
+                <div class="flight-path">
+                    <span class="plane-icon">✈️</span>
+                </div>
+
+                <div class="city">
+                    <span class="city-icon">🏠</span>
+                    Kamu
+                </div>
+            </div>
+        </div>
+
+        <a href="love.html" class="btn-next">Masih ada lagi loh ➡️</a>
+    </div>
+
+    <script>
+        function openLetter() {
+            const cover = document.getElementById('cover');
+            const surat = document.getElementById('isiSurat');
+            
+            // Efek hide cover
+            cover.style.display = 'none';
+            // Efek show surat
+            surat.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
